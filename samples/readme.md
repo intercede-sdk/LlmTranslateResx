@@ -9,12 +9,13 @@ This folder contains sample German (de) translations of MyID CMS Enterprise reso
 | MyID-12.18/  | v12.18                      |
 | MyID-2026.1/ | v2026.1                     |
 | MyID-2026.2/ | v2026.2                     |
+| MyID-2026.3/ | v2026.3                     |
 
 Each folder mirrors the folder structure found on the MyID CMS Enterprise web server under `C:\Program Files\Intercede\MyID`, and contains both the English source (`.en-US.resx`) and translated German (`.de.resx`) files.
 
 ## Installing sample translations onto a MyID CMS Enterprise web server
 
-1. Copy the contents of the relevant version folder (e.g. `MyID-2026.2/`) into `C:\Program Files\Intercede\MyID` on the web server. The folder structure matches, so the files will land in the correct locations.
+1. Copy the contents of the relevant version folder (e.g. `MyID-2026.3/`) into `C:\Program Files\Intercede\MyID` on the web server. The folder structure matches, so the files will land in the correct locations.
 2. For each component folder, run `Makedictionaries.bat` if it is present. This compiles the `.resx` files into `.resources` files that the application can load.
 3. For the `rest.core`, `rest.provision` and `web.oauth2` components, add `"de"` as an entry in the `SupportedLanguages` array under the `Localization` section of each component's `appsettings.json`.
 4. Run `iisreset` to ensure the web server picks up the new resources.
@@ -34,7 +35,7 @@ Translate\
 	Dictionaries\
 	  Base.en-US.resx          <- source file to translate
 	  previous\
-		Base.de.resx            <- previous translation from samples\MyID-2026.2 (MyID CMS Enterprise v2026.2)
+		Base.de.resx            <- previous translation from samples\MyID-2026.3 (MyID CMS Enterprise v2026.3)
 ```
 
 `LlmTranslateWebServerFiles.ps1` automatically picks up files in `previous\` subfolders.
@@ -42,7 +43,7 @@ Translate\
 To create this `previous` folder structure automatically, run `CopyPreviousTranslationsFromSample.ps1`, pointing it at the closest previous version's sample folder and your prepared `Translate` folder:
 
 ```
-.\CopyPreviousTranslationsFromSample.ps1 -sampleFolder .\samples\MyID-2026.2 -destination .\Translate
+.\CopyPreviousTranslationsFromSample.ps1 -sampleFolder .\samples\MyID-2026.3 -destination .\Translate
 ```
 
 By default this copies every German (`de`) sample translation into the matching `previous\` subfolder. Add `-onlyWhereSourceExists` to create previous files only where a matching source file exists in the destination, or use `-outputLanguageCode` to select a different language.
@@ -64,10 +65,10 @@ For each component it reports:
 Run it by pointing it at two release folders in this `samples` directory (the `de` translation files are skipped, so only the English source strings are compared):
 
 ```
-.\Compare-ResxReleases.ps1 -RelA 2026.1 -RelB 2026.2
+.\Compare-ResxReleases.ps1 -RelA 2026.2 -RelB 2026.3
 ```
 
-`-RelA` and `-RelB` are mandatory and correspond to the version folder suffixes (e.g. `MyID-2026.1`, `MyID-2026.2`). The diff reports are written to `samples\diffs\MyID-<RelA>_vs_<RelB>`, with one `_diffs.txt` file per component.
+`-RelA` and `-RelB` are mandatory and correspond to the version folder suffixes (e.g. `MyID-2026.2`, `MyID-2026.3`). The diff reports are written to `samples\diffs\MyID-<RelA>_vs_<RelB>`, with one `_diffs.txt` file per component.
 
 ## Notes
 

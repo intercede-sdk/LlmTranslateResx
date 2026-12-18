@@ -137,10 +137,10 @@ Copy the `Translate` folder to the machine where `LlmTranslateResx.exe` is avail
 
 If you have previously translated files for this target language, you should reuse them to speed up translation and ensure consistency. Place the previously translated files in a `previous` subfolder within each component folder inside `Translate` (e.g. `Translate\rest.core\Dictionaries\previous\Base.de.resx`) before running the script.
 
-You can recreate this `previous` folder structure automatically from the closest previous sample version. For example, to populate German translations from v2026.2:
+You can recreate this `previous` folder structure automatically from the closest previous sample version. For example, to populate German translations from v2026.3:
 
 ```
-.\CopyPreviousTranslationsFromSample.ps1 -sampleFolder .\samples\MyID-2026.2 -destination .\Translate
+.\CopyPreviousTranslationsFromSample.ps1 -sampleFolder .\samples\MyID-2026.3 -destination .\Translate
 ```
 
 This copies the sample's `*.de.resx` files into matching `previous` subfolders while preserving the component hierarchy. Add `-onlyWhereSourceExists` to copy files only when the corresponding source file already exists in `Translate`, or use `-outputLanguageCode` to select a different language.
@@ -231,7 +231,7 @@ C:\Program Files\Intercede\MyID\
 
 ## Sample translations
 
-The `samples/` folder contains German translations of MyID CMS Enterprise resource files for versions v12.6, v12.17, v12.18, v2026.1, and v2026.2, produced using an Azure-hosted GPT-4.1-mini LLM. These can be:
+The `samples/` folder contains German translations of MyID CMS Enterprise resource files for versions v12.6, v12.17, v12.18, v2026.1, v2026.2, and v2026.3, produced using an Azure-hosted GPT-4.1-mini LLM. These can be:
 
 - **Installed directly** onto a matching version of MyID as a ready-made set of German translations.
 - **Used as `--previousFile` inputs** when translating a newer version. Where a string has not changed, the existing translation is reused — speeding up translation and improving consistency across versions.
